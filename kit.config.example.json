@@ -1,0 +1,19 @@
+{
+  "_help": "Copy this file to kit.config.json and fill it in (Claude does this with you on first run). kit.config.json is personal and git ignores it. Leave a value empty if you do not have that part yet.",
+  "YOUR_NAME": "",
+  "TIMEZONE": "",
+  "ABOUT_ME": "",
+  "GOALS": "",
+  "CURRENT_PROJECTS": "",
+  "MEMORY_DOC_URL": "",
+  "LIFECYCLE_URL": "",
+  "HOME_PAGE_URL": "",
+  "TRACKER_URL": "",
+  "BRAIN_MAP_URL": "",
+  "BRAIN_PROJECT": "",
+  "BRAIN_FOLDER": "",
+  "PC_BRAIN_FOLDER": "",
+  "SYNC_FOLDER": "",
+  "EXPORT_LIST": "",
+  "EXPORT_REPO": ""
+}

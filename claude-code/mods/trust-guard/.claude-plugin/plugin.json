@@ -1,0 +1,6 @@
+{
+  "name": "trust-guard",
+  "version": "0.1.0",
+  "description": "Holds actions on the ask-first list (send, post, pay, calendar or schedule changes, deletes through connectors, pushes) and asks Proceed or Cancel before they run.",
+  "license": "MIT"
+}

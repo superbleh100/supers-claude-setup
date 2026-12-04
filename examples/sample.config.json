@@ -1,0 +1,19 @@
+{
+  "_help": "Sample values used to build the example files in this folder. They describe a made-up user, Sam. Your own values go in kit.config.json.",
+  "YOUR_NAME": "Sam",
+  "TIMEZONE": "Central European",
+  "ABOUT_ME": "I am a teacher, and I use Claude for school work and side projects.",
+  "GOALS": "less time on lesson admin, and two small apps that help other teachers.",
+  "CURRENT_PROJECTS": "Lesson Planner, Recipe App.",
+  "MEMORY_DOC_URL": "https://example.com/sam/global-memory",
+  "LIFECYCLE_URL": "https://example.com/sam/lifecycle",
+  "HOME_PAGE_URL": "",
+  "TRACKER_URL": "",
+  "BRAIN_MAP_URL": "",
+  "BRAIN_PROJECT": "",
+  "BRAIN_FOLDER": "",
+  "PC_BRAIN_FOLDER": "",
+  "SYNC_FOLDER": "",
+  "EXPORT_LIST": "",
+  "EXPORT_REPO": ""
+}

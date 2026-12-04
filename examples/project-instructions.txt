@@ -1,0 +1,10 @@
+Lifecycle (Claude Project Lifecycle page: https://example.com/sam/lifecycle)
+- This project follows 8 steps: Start, Ask, Research, Decide, Design, Build, Check, Review. At the start of each chat, tell me which step we are on.
+- My facts and rules are in my Global Memory doc: https://example.com/sam/global-memory
+- Goal: a lesson planner that turns my curriculum list into a weekly plan for each class.
+- First deliverable: a one-page plan for one class for one week.
+- Special rules: never use the names of real students. Use "Student A", "Student B".
+- Links: curriculum list (https://example.com/sam/curriculum)
+- Research: when the project notes cannot answer a question, ask me first: "Research it, or do you know?"
+- Project state: keep one short state note (goal, step, decisions, what is done, next) in project memory. Update it at the end of each chat.
+- End of each long chat: run the thread-review skill: list patterns, ask if I want a new skill or a skill change, and remind me to sync to Claude Code.

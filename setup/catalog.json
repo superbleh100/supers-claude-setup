@@ -1,0 +1,232 @@
+{
+ "domains": {
+  "rules": "Rules and preferences",
+  "memory": "Memory and knowledge",
+  "lifecycle": "Project lifecycle",
+  "research": "Research and decisions",
+  "quality": "Design and quality",
+  "skills": "Skill building",
+  "business": "Business and content",
+  "code": "Claude Code add-ons",
+  "tracking": "Tracking and sync"
+ },
+ "skillDomains": {
+  "brain-publish": "tracking",
+  "changing-project-briefs": "lifecycle",
+  "confidence-check": "tracking",
+  "designing-systems": "quality",
+  "fact-checking-deliverables": "quality",
+  "interview-me": "lifecycle",
+  "log-new-part": "tracking",
+  "project-design-system": "quality",
+  "project-kickoff": "research",
+  "project-starter": "lifecycle",
+  "re-evaluating-projects": "lifecycle",
+  "researching-learning-areas": "research",
+  "researching-new-fields": "research",
+  "syncing-project-status": "tracking",
+  "thread-review": "lifecycle",
+  "diagram-design": "quality",
+  "gauntlet-loop": "quality",
+  "no-ai-slop": "quality",
+  "skill-creator-plus": "skills",
+  "agentic-os": "skills",
+  "loop-design-check": "skills",
+  "prompt-optimizer": "skills",
+  "intent-driven-development": "quality",
+  "make-interfaces-feel-better": "quality",
+  "santa-method": "quality",
+  "council": "research",
+  "market-research": "research",
+  "competitive-platform-analysis": "research",
+  "benchmark-methodology": "research",
+  "competitive-report-structure": "research",
+  "scientific-thinking-literature-review": "research",
+  "scientific-thinking-scholar-evaluation": "research",
+  "product-lens": "business",
+  "article-writing": "business",
+  "brand-discovery": "business",
+  "brand-voice": "business",
+  "content-engine": "business",
+  "investor-materials": "business",
+  "investor-outreach": "business",
+  "lead-intelligence": "business",
+  "marketing-campaign": "business",
+  "seo": "business",
+  "kit-setup": "tracking",
+  "kit-export": "tracking"
+ },
+ "otherParts": [
+  {
+   "name": "Rules (personal preferences)",
+   "kind": "rules",
+   "domain": "rules",
+   "file": "setup/rules.md",
+   "places": "Chat, Project, Cowork (paste); Claude Code (import)",
+   "auto": "Always on: Claude reads them at the start of every chat or session.",
+   "what": "How Claude writes, explains, draws, checks facts and asks before risky actions."
+  },
+  {
+   "name": "Claude Code rules",
+   "kind": "rules",
+   "domain": "rules",
+   "file": "setup/code-rules.md",
+   "places": "Claude Code",
+   "auto": "Always on in Claude Code sessions.",
+   "what": "Extra lines for Claude Code: STATE.md per project, sync reminder, keep the mods on."
+  },
+  {
+   "name": "Global Memory doc",
+   "kind": "memory",
+   "domain": "memory",
+   "file": "setup/memory-doc-template.md",
+   "places": "Every place that can open a link",
+   "auto": "Read when a chat needs facts about you; the rules tell Claude to update it when a decision changes.",
+   "what": "One linked document with your facts, goals, projects, decisions, System inventory and Project standard."
+  },
+  {
+   "name": "Second brain (brain.js)",
+   "kind": "memory",
+   "domain": "memory",
+   "file": "second-brain/",
+   "places": "A Claude Project's files; a copy on your computer",
+   "auto": "brain.js check fails on broken notes; Claude runs ask before it answers questions about your setup.",
+   "what": "A folder of small notes plus a plain script that finds the one note that answers a question, checks links and draws a map."
+  },
+  {
+   "name": "Brain sync (sync.js)",
+   "kind": "tool",
+   "domain": "tracking",
+   "file": "sync/",
+   "places": "A Claude Project thread linked to your computer",
+   "auto": "On request only (you say \"sync\"). Shows a plan and copies nothing without your yes.",
+   "what": "Plans a two-way copy between the cloud brain and the copy on your computer; shows clashes side by side."
+  },
+  {
+   "name": "Project standard check",
+   "kind": "check",
+   "domain": "lifecycle",
+   "file": "setup/rules.md (Projects)",
+   "places": "Chat, Project, Claude Code",
+   "auto": "Runs by itself at the first message in a project when the last check is more than 7 days old.",
+   "what": "Checks the project against your Project standard and shows a pass or fail table."
+  },
+  {
+   "name": "Research asks first",
+   "kind": "check",
+   "domain": "research",
+   "file": "setup/rules.md (Lifecycle)",
+   "places": "Every place",
+   "auto": "Runs by itself when your notes cannot answer a question.",
+   "what": "Stops Claude from starting research you did not ask for."
+  },
+  {
+   "name": "Weekly standards check",
+   "kind": "routine",
+   "domain": "tracking",
+   "file": "setup/routines.md",
+   "places": "A Claude Project (scheduled task)",
+   "auto": "Timed (weekly) after you approve it. Reports only.",
+   "what": "Checks each inventory row, reads new Claude release notes, proposes fixes."
+  },
+  {
+   "name": "Monthly skill scout",
+   "kind": "routine",
+   "domain": "skills",
+   "file": "setup/routines.md",
+   "places": "A Claude Project (scheduled task)",
+   "auto": "Timed (monthly) after you approve it. Lists candidates only.",
+   "what": "Finds up to 5 new skills, plugins or mods worth a look, with licenses."
+  },
+  {
+   "name": "Trust Guard (mod)",
+   "kind": "mod",
+   "domain": "code",
+   "file": "claude-code/mods/trust-guard",
+   "places": "Claude Code on your computer",
+   "auto": "Hook on every tool call: asks Proceed or Cancel before send, post, pay, schedule, connector delete or push.",
+   "what": "Holds ask-first actions until you press Proceed."
+  },
+  {
+   "name": "Blast Radius (mod)",
+   "kind": "mod",
+   "domain": "code",
+   "file": "claude-code/mods/blast-radius",
+   "places": "Claude Code on your computer",
+   "auto": "Hook on risky shell commands: shows what they can delete before they run.",
+   "what": "Shows which files a risky shell command would touch."
+  },
+  {
+   "name": "Replay Theater (mod)",
+   "kind": "mod",
+   "domain": "code",
+   "file": "claude-code/mods/replay-theater",
+   "places": "Claude Code on your computer",
+   "auto": "On request (/replay). Steps through the last turn's edits.",
+   "what": "Replays the file edits of the last turn."
+  },
+  {
+   "name": "Coding skills (26)",
+   "kind": "code",
+   "domain": "code",
+   "file": "claude-code/ecc/skills",
+   "places": "Claude Code on your computer",
+   "auto": "Claude picks one when your request matches its description.",
+   "what": "API design, testing, security checklist, git workflow, frontend and backend patterns and more."
+  },
+  {
+   "name": "Coding agents (16)",
+   "kind": "code",
+   "domain": "code",
+   "file": "claude-code/ecc/agents",
+   "places": "Claude Code on your computer",
+   "auto": "Start only when you or Claude call them (no auto-start wording).",
+   "what": "Planner, architect, code reviewer, security reviewer, test and build helpers."
+  },
+  {
+   "name": "Coding commands (6)",
+   "kind": "code",
+   "domain": "code",
+   "file": "claude-code/ecc/commands",
+   "places": "Claude Code on your computer",
+   "auto": "On request: /plan-feature, /build-fix, /refactor-clean, /test-coverage, /save-session, /resume-session.",
+   "what": "Slash commands for planning, build fixes, clean-up, test coverage and saving sessions."
+  },
+  {
+   "name": "Kit scripts",
+   "kind": "tool",
+   "domain": "tracking",
+   "file": "scripts/",
+   "places": "Your computer (Node 18+)",
+   "auto": "Run on request: scan (read only), personalize, install (dry run first), undo, privacy scan, kit check.",
+   "what": "Scan your setup, build your personal copy, install with undo, check for personal details, rebuild this page."
+  },
+  {
+   "name": "Setup status",
+   "kind": "script",
+   "domain": "tracking",
+   "file": "scripts/setup-status.js",
+   "places": "Any computer with Node (Claude Code, or a chat that can run commands)",
+   "auto": "Runs when you type /kit-setup or ask what you still need to set up; read only.",
+   "what": "Shows the 12 setup steps as done, partly done, missing, ask or optional, with the next command for each."
+  },
+  {
+   "name": "Export diff",
+   "kind": "script",
+   "domain": "tracking",
+   "file": "scripts/export-diff.js",
+   "places": "Any computer or cloud session with Node, for someone who keeps a public copy of their setup",
+   "auto": "Runs when the kit-export skill runs: after a System inventory row is added, or on a weekly routine you approve. Report mode changes nothing.",
+   "what": "Compares your live setup with your public copy since the last export, merges changes in with personal details swapped for placeholders, and holds back anything unsafe."
+  },
+  {
+   "name": "Doc sections",
+   "kind": "script",
+   "domain": "tracking",
+   "file": "scripts/doc-sections.js",
+   "places": "Any place that can run Node",
+   "auto": "Runs inside the kit-export skill.",
+   "what": "Turns a saved read of your Global Memory doc into one line per table row, so the inventory and Project standard can be compared run to run."
+  }
+ ]
+}

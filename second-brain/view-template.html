@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Brain</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f5f2;--card:#ffffff;--ink:#23262f;--mut:#5d6270;--soft:#8a8f9c;--rule:#e2e0da;--rule2:#cfccc4;
+  --accent:#bf4520;--accent-t:#fbebe4;--risk:#c62828;--lit:#fff7e8;--band:#efede8;--line:#2f6fb0;
+  --l-projects:#bf4520;--l-apps:#2f6fb0;--l-routines:#7a52b3;--l-skills:#2e8a57;--l-rules:#6b6f7a;--l-memory:#a07020;--l-goals:#c2417a;--l-library:#5c7f8c;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16181d;--card:#1f2229;--ink:#eceae4;--mut:#a9adb8;--soft:#7d828e;--rule:#2d313a;--rule2:#3a3f4a;
+  --accent:#ff8a5c;--accent-t:#3a2219;--risk:#ff6b6b;--lit:#2c2618;--band:#1b1e24;--line:#6aa8e8;
+  --l-projects:#ff8a5c;--l-apps:#6aa8e8;--l-routines:#b38be8;--l-skills:#5fcf8f;--l-rules:#a9adb8;--l-memory:#e0b35a;--l-goals:#f07aaa;--l-library:#8fb6c4;}}
+:root[data-theme="dark"]{
+  --paper:#16181d;--card:#1f2229;--ink:#eceae4;--mut:#a9adb8;--soft:#7d828e;--rule:#2d313a;--rule2:#3a3f4a;
+  --accent:#ff8a5c;--accent-t:#3a2219;--risk:#ff6b6b;--lit:#2c2618;--band:#1b1e24;--line:#6aa8e8;
+  --l-projects:#ff8a5c;--l-apps:#6aa8e8;--l-routines:#b38be8;--l-skills:#5fcf8f;--l-rules:#a9adb8;--l-memory:#e0b35a;--l-goals:#f07aaa;--l-library:#8fb6c4;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Geist,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+.top{padding:20px 24px 12px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font:400 34px/1.1 'Instrument Serif',Georgia,serif;margin:0}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls input{width:220px;max-width:100%;padding:7px 10px;border:1px solid var(--rule2);border-radius:6px;background:var(--card)}
+.chip{padding:6px 11px;border:1px solid var(--rule2);border-radius:6px;background:var(--card);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.status{padding:8px 24px;font-size:14px;color:var(--mut);min-height:37px;border-bottom:1px solid var(--rule)}
+.status b{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.lg-box{width:16px;height:12px;border-radius:3px;border:1.5px solid var(--rule2);background:var(--card)}
+.lg-risk{box-shadow:0 0 0 2px var(--risk);border-color:var(--risk)}
+.lg-dash{border-style:dashed;border-color:var(--soft)}
+.lg-num{font:500 11px 'Geist Mono',monospace;background:var(--band);border-radius:3px;padding:0 5px;color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;align-items:start}
+main{position:relative;padding:16px 24px 24px;min-width:0}
+svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.lines path{fill:none;stroke:var(--line);stroke-width:2;opacity:.85}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);position:relative}
+.row.strip{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--card);margin-bottom:6px}
+.rlabel{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.rlabel .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:1px}
+.rlabel small{font:400 12px Geist,sans-serif;color:var(--soft)}
+.cards{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;align-items:flex-start;align-content:flex-start}
+.card{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 8px 7px 11px;background:var(--card);border:1.5px solid var(--rule2);border-radius:7px;cursor:pointer;font-size:14px;max-width:100%;text-align:left;transition:opacity .15s,background .15s}
+.card:hover{border-color:var(--ink)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card .nm{max-width:300px;line-height:1.25}
+.card .ct{font:500 12px 'Geist Mono',monospace;background:var(--band);border-radius:4px;padding:1px 6px;min-width:22px;text-align:center}
+.card.top .ct{background:var(--ink);color:var(--paper)}
+.card.risk{border-color:var(--risk);box-shadow:0 0 0 1.5px var(--risk)}
+.card.unused{border-style:dashed;border-color:var(--soft);color:var(--mut)}
+.card.proj{font-weight:600;border-left:4px solid var(--ink)}
+.card.sel{background:var(--accent-t);border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
+.card.lit{background:var(--lit)}
+body.proj .card.lit:not(.risk){border-color:var(--line)}
+.dim .card:not(.lit):not(.sel){opacity:.22}
+.more{padding:7px 11px;border:1px dashed var(--rule2);border-radius:7px;background:none;cursor:pointer;color:var(--mut);font-size:14px}
+.band{margin-top:16px;border:1px solid var(--rule2);border-radius:10px;background:var(--band);padding:12px 14px}
+.band h2{font-size:14px;margin:0 0 2px;font-weight:600}
+.band p{margin:0 0 10px;color:var(--mut);font-size:13px}
+.bgroup{display:grid;grid-template-columns:136px minmax(0,1fr);gap:12px;padding:6px 0}
+.bgroup .rlabel{padding-top:7px;font-weight:500;font-size:13px}
+aside{border-left:1px solid var(--rule);padding:16px 18px;position:sticky;top:0;max-height:100vh;overflow:auto}
+.panel{border:1px solid var(--rule2);border-radius:10px;background:var(--card);padding:14px;margin-bottom:18px}
+.panel h2{font:400 24px/1.15 'Instrument Serif',Georgia,serif;margin:0 0 6px}
+.panel .meta{font:12px 'Geist Mono',monospace;color:var(--soft);margin-bottom:8px}
+.panel dl{margin:8px 0 0;display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:14px}
+.panel dt{color:var(--mut)}
+.panel dd{margin:0}
+.panel .riskbox{margin-top:10px;padding:8px 10px;border-left:3px solid var(--risk);background:var(--accent-t);font-size:14px}
+.panel ul{margin:4px 0 0;padding-left:18px}
+.panel a,.panel .lk{color:var(--accent);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;display:inline;text-align:left;font-size:inherit}
+.panel .close{float:right;border:0;background:none;cursor:pointer;color:var(--mut);font-size:20px;line-height:1}
+.hint{color:var(--mut);font-size:14px}
+.band.on{outline:2px solid var(--line);outline-offset:-1px}
+.band .tog{display:none;margin:0 0 6px;padding:6px 10px;border:1px solid var(--rule2);border-radius:6px;background:var(--card);cursor:pointer;font-size:13px}
+.band .onnote{display:none;font-size:13px;color:var(--line);font-weight:600;margin:0 0 8px}
+.band.on .onnote{display:block}
+.grid-apps{border:1px solid var(--rule2);border-radius:10px;background:var(--card);padding:12px;margin-bottom:18px}
+.grid-apps h2{font-size:14px;margin:0 0 8px}
+.grid-apps table{border-collapse:collapse;width:100%;font-size:12.5px}
+.grid-apps th{font:500 11px 'Geist Mono',monospace;color:var(--soft);text-align:center;padding:2px;vertical-align:bottom}
+.grid-apps th.ap{writing-mode:initial;max-width:54px;line-height:1.15}
+.grid-apps td{border-top:1px solid var(--rule);padding:4px 2px;text-align:center}
+.grid-apps td:first-child{text-align:left;font-weight:500;cursor:pointer}
+.grid-apps .y{color:var(--l-apps);font-weight:700}
+.grid-apps .appkey{margin:8px 0 0;padding-left:20px;font-size:12.5px;columns:2;column-gap:14px}
+.grid-apps .appkey .lk{color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.answers{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px;position:relative;z-index:1}
+.tile{border:1px solid var(--rule2);border-radius:10px;background:var(--card);padding:10px 12px;font-size:13.5px;min-width:0}
+.tile h3{margin:0 0 6px;font:600 11px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.tile .big{font:400 28px/1 'Instrument Serif',Georgia,serif;margin-bottom:4px}
+.tile ul{margin:0;padding:0;list-style:none}
+.tile li{padding:2px 0;border-top:1px solid var(--rule)}
+.tile li:first-child{border-top:0}
+.tile .lk{color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;display:inline}
+.tile .lk:hover{text-decoration:underline}
+.tile .pn{font-weight:600}
+.tile .mut{color:var(--mut)}
+.toprow{font:400 12px Geist,sans-serif;color:var(--mut)}
+.shelf h2{font-size:14px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.shelf .card{display:flex;width:100%;margin-bottom:6px}
+.shelf .card .nm{max-width:none;flex:1}
+footer{padding:14px 24px;color:var(--soft);font:12px 'Geist Mono',monospace;border-top:1px solid var(--rule)}
+footer.stale{color:var(--risk)}
+@media (max-width:1100px){.answers{grid-template-columns:1fr 1fr}.answers .t-apps{grid-column:1/-1}}
+@media (max-width:719px){
+  .top{padding:14px 16px 10px}
+  h1{font-size:28px}
+  .controls input{width:100%}
+  .controls{width:100%}
+  .status{padding:8px 16px}
+  .layout{grid-template-columns:1fr}
+  main{padding:10px 16px 16px}
+  svg.lines{display:none}
+  .row,.bgroup{grid-template-columns:1fr;gap:6px}
+  .rlabel{flex-direction:row;gap:8px;align-items:baseline;padding-top:0}
+  .card{font-size:13px;padding:6px 7px 6px 9px}
+  .card .nm{max-width:300px}
+  .row.strip .cards{gap:6px}
+  aside{position:static;max-height:none;border-left:0;border-top:1px solid var(--rule);padding:14px 16px}
+  .panel{position:fixed;inset:0;max-height:none;border-radius:0;overflow:auto;z-index:10;padding:18px 16px 40px}
+  .panel .close{font-size:15px;border:1px solid var(--rule2);border-radius:6px;padding:4px 10px}
+  .band .bgroup{display:none}
+  .band.open .bgroup{display:grid}
+  .band .tog{display:inline-block}
+  .legend{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Second Brain</h1><div class="sub">What each project is built on, floor by floor. Click a project or a part.</div></div>
+  <div class="controls" role="search">
+    <input id="q" type="search" placeholder="Search parts" aria-label="Search parts">
+    <button class="chip" id="fRisk" aria-pressed="false">Risky only</button>
+    <button class="chip" id="fUnused" aria-pressed="false">Not used</button>
+    <button class="chip" id="fClear">Clear</button>
+  </div>
+  <div class="legend" aria-label="Legend">
+    <span><span class="lg-num">5</span> = how many projects use it</span><span><span class="lg-num" style="background:var(--ink);color:var(--paper)">5</span> most used in its layer</span>
+    <span><span class="lg-box lg-risk"></span> risky</span>
+    <span><span class="lg-box lg-dash"></span> not used</span>
+  </div>
+</header>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="layout">
+  <main id="main">
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <section class="answers" id="answers" aria-label="Quick answers"></section>
+    <div id="rows"></div>
+    <section class="band" id="band" aria-label="Used by every project"></section>
+  </main>
+  <aside>
+    <div class="panel" id="panel" hidden></div>
+    <div class="shelf" id="shelf"></div>
+  </aside>
+</div>
+<footer id="foot"></footer>
+<script>
+const DATA = /*DATA*/null;
+(function(){
+const $ = s => document.querySelector(s);
+const NP = DATA.projects.length;
+const byId = new Map(DATA.nodes.map(n => [n.id, n]));
+const LAYERS = {
+  'projects':['Projects','--l-projects'], 'apps':['Apps','--l-apps'], 'routines-and-mods':['Routines and mods','--l-routines'],
+  'skills':['Skills','--l-skills'], 'rules':['Rules','--l-rules'], 'memory':['Memory','--l-memory'],
+  'me-and-goals':['Me and goals','--l-goals'], 'library':['Library','--l-library']};
+const ROWS = ['projects','apps','routines-and-mods','skills','memory'];
+const STACK = ['apps','routines-and-mods','skills','rules','memory'];
+const CAP = 24;
+const count = n => n.all ? NP : (n.used || []).length;
+const projName = n => n.title.replace(/^Project:\s*/, '');
+const projOf = new Map(DATA.nodes.filter(n => n.layer === 'projects').map(n => [projName(n), n]));
+const builtOn = name => DATA.nodes.filter(n => STACK.includes(n.layer) && (n.all || (n.used || []).includes(name)));
+for (const n of DATA.nodes) if (n.layer === 'projects') n.parts = builtOn(projName(n)).length;
+let state = { sel: null, q: '', risk: false, unused: false, open: new Set() };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]); }
+function cardHTML(n, opts){
+  const c = n.layer === 'projects' ? n.parts : count(n);
+  const cls = ['card'];
+  if (n.layer === 'projects') cls.push('proj');
+  if (n.risk && !/^none$/i.test(n.risk)) cls.push('risk');
+  if (STACK.includes(n.layer) && c === 0) cls.push('unused');
+  if (opts && opts.top) cls.push('top');
+  const tip = n.layer === 'projects' ? c + ' parts' : (n.all ? 'used by all ' + NP + ' projects' : c + ' of ' + NP + ' projects');
+  const showCt = !['me-and-goals','library'].includes(n.layer);
+  return `<button class="${cls.join(' ')}" data-id="${esc(n.id)}" title="${esc(n.summary + (n.risk && !/^none$/i.test(n.risk) ? '\nRisk: ' + n.risk : '') + (STACK.includes(n.layer) ? '\nUsed by: ' + (n.all ? 'all projects' : (n.used || []).join(', ') || 'no project') : ''))}" aria-label="${esc(n.name)}, ${esc(tip)}${cls.includes('risk') ? ', risky' : ''}">`
+    + `<span class="nm">${esc(n.name)}</span>${showCt ? `<span class="ct" title="${esc(tip)}">${c}</span>` : ''}</button>`;
+}
+function topLine(L){
+  const lay = DATA.nodes.filter(n => n.layer === L); const mx = Math.max(0, ...lay.map(count)); if (!mx) return '';
+  const tops = lay.filter(n => count(n) === mx);
+  return `<span class="toprow">Most used: ${tops.map(n => esc(n.name)).join(', ')} (${mx === NP ? 'all ' + NP : mx}${tops.some(n => n.all) ? ', in the band' : ''})</span>`;
+}
+function topSkillText(){
+  const sk = DATA.nodes.filter(n => n.layer === 'skills'); if (!sk.length) return '';
+  const mx = Math.max(...sk.map(count)); const tops = sk.filter(n => count(n) === mx);
+  const rest = sk.filter(n => count(n) < mx); const mx2 = rest.length ? Math.max(...rest.map(count)) : 0; const next = rest.filter(n => count(n) === mx2);
+  return `Most used skill: <b>${tops.map(n => esc(n.name)).join(', ')}</b> (${mx} of ${NP} projects${tops.some(n => n.all) ? ', in the band' : ''})${next.length ? '; next: ' + next.map(n => esc(n.name)).join(', ') + ' (' + mx2 + ')' : ''}.`;
+}
+function renderAppGridOld(){
+  const apps = DATA.nodes.filter(n => n.layer === 'apps').sort((a, b) => count(b) - count(a) || a.name.localeCompare(b.name));
+  const projs = DATA.nodes.filter(n => n.layer === 'projects').sort((a, b) => b.parts - a.parts);
+  let h = `<h2>Apps by project</h2><table><thead><tr><th></th>${apps.map((a, i) => `<th class="ap" title="${esc(a.title)}">${i + 1}</th>`).join('')}</tr></thead><tbody>`;
+  for (const p of projs) h += `<tr><td data-go="${esc(p.id)}">${esc(projName(p))}</td>${apps.map(a => (a.all || (a.used || []).includes(projName(p))) ? '<td class="y" aria-label="yes">●</td>' : '<td aria-label="no"></td>').join('')}</tr>`;
+  $('#appgrid').innerHTML = h + '</tbody></table><ol class="appkey">' + apps.map(a => `<li><button class="lk" data-go="${esc(a.id)}">${esc(a.name)}</button> <span style="color:var(--soft)">(${count(a)})</span></li>`).join('') + '</ol>';
+}
+function renderAnswers(){
+  const apps = DATA.nodes.filter(n => n.layer === 'apps');
+  const sharedApps = apps.filter(n => n.all);
+  const projs = DATA.nodes.filter(n => n.layer === 'projects').sort((a, b) => b.parts - a.parts);
+  const lk = n => `<button class="lk" data-go="${esc(n.id)}">${esc(n.name)}</button>`;
+  const lks = arr => arr.map((n, i) => `<span style="white-space:nowrap">${lk(n)}${i < arr.length - 1 ? ',' : ''}</span>`).join(' ');
+  let t1 = `<div class="tile t-apps"><h3>Projects and their apps</h3><ul>` + projs.map(p => { const own = apps.filter(a => !a.all && (a.used || []).includes(projName(p))); return `<li><button class="lk pn" data-go="${esc(p.id)}">${esc(projName(p))}</button>: ${own.length ? lks(own) : '<span class="mut">no own apps</span>'}</li>`; }).join('') + `</ul><div class="mut" style="margin-top:4px">All ${NP} also use: ${lks(sharedApps)}</div></div>`;
+  const sk = DATA.nodes.filter(n => n.layer === 'skills'); const mx = Math.max(0, ...sk.map(count)); const tops = sk.filter(n => count(n) === mx);
+  const rest = sk.filter(n => count(n) < mx); const mx2 = Math.max(0, ...rest.map(count)); const nxt = rest.filter(n => count(n) === mx2);
+  let t2 = `<div class="tile"><h3>Most used skill</h3><div class="big">${mx} of ${NP}</div>${lks(tops)}${nxt.length ? `<div class="mut" style="margin-top:4px">Next: ${lks(nxt)} (${mx2})</div>` : ''}</div>`;
+  const st = DATA.nodes.filter(n => STACK.includes(n.layer)); const un = st.filter(n => count(n) === 0);
+  let t3 = `<div class="tile"><h3>Not used</h3><div class="big">${un.length}</div>${un.length ? lks(un) : '<span class="mut">Every part is used by at least one project.</span>'}</div>`;
+  const rk = DATA.nodes.filter(n => n.risk && !/^none$/i.test(n.risk));
+  let t4 = `<div class="tile"><h3>Risky</h3><div class="big">${rk.length}</div>${lks(rk)}<div style="margin-top:4px"><button class="lk mut" data-risk="1" style="text-decoration:underline">Show why</button></div></div>`;
+  $('#answers').innerHTML = t1 + t2 + t3 + t4;
+}
+function sorted(list){ return list.slice().sort((a, b) => (b.layer === 'projects' ? b.parts - a.parts : count(b) - count(a)) || a.name.localeCompare(b.name)); }
+function renderRows(){
+  const strip = sorted(DATA.nodes.filter(n => n.layer === 'me-and-goals'));
+  let h = `<div class="row strip"><div class="rlabel"><span><span class="dot" style="background:var(--l-goals)"></span>Me and goals</span><small>${strip.length} notes</small></div><div class="cards">${strip.map(n => cardHTML(n)).join('')}</div></div>`;
+  for (const L of ROWS){
+    const all = sorted(DATA.nodes.filter(n => n.layer === L && !n.all));
+    const shown = state.open.has(L) ? all : all.slice(0, CAP);
+    h += `<div class="row" data-layer="${L}"><div class="rlabel"><span><span class="dot" style="background:var(${LAYERS[L][1]})"></span>${LAYERS[L][0]}</span><small>${all.length} ${L === 'projects' ? 'projects' : (all.length === 1 ? 'part' : 'parts')}${L !== 'projects' ? ' · ' + DATA.nodes.filter(n => n.layer === L && n.all).length + ' used by all' : ''}</small></div>`
+            + `<div class="cards">${shown.map((n, i) => cardHTML(n, { top: i === 0 && L !== 'projects' && count(n) > 0 })).join('')}`
+      + (all.length > shown.length ? `<button class="more" data-more="${L}">+${all.length - shown.length} more</button>` : '')
+      + (all.length === 0 ? `<span class="hint">All parts in this layer are used by every project (see below).</span>` : '')
+      + `</div></div>`;
+  }
+  $('#rows').innerHTML = h;
+  const shared = DATA.nodes.filter(n => n.all);
+  let b = `<h2>Used by every project (${shared.length})</h2><p>Every project uses these parts, so they need no lines.</p><button class="tog" data-tog="1">Show the ${shared.length} parts</button><p class="onnote">All ${shared.length} are part of this project too.</p>`;
+  for (const L of STACK){
+    const g = sorted(shared.filter(n => n.layer === L)); if (!g.length) continue;
+    b += `<div class="bgroup"><div class="rlabel"><span><span class="dot" style="background:var(${LAYERS[L][1]})"></span>${LAYERS[L][0]}</span></div><div class="cards">${g.map(n => cardHTML(n)).join('')}</div></div>`;
+  }
+  $('#band').innerHTML = b;
+  const lib = sorted(DATA.nodes.filter(n => n.layer === 'library'));
+  $('#shelf').innerHTML = `<h2><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--l-library)"></span>Library <small style="font:400 12px 'Geist Mono',monospace;color:var(--soft)">${lib.length} notes</small></h2>` + lib.map(n => cardHTML(n)).join('');
+}
+function matches(n){
+  if (state.q){ const t = (n.title + ' ' + n.summary + ' ' + (n.tags || []).join(' ')).toLowerCase(); if (!state.q.split(/\s+/).every(w => t.includes(w))) return false; }
+  if (state.risk && !(n.risk && !/^none$/i.test(n.risk))) return false;
+  if (state.unused && !(STACK.includes(n.layer) && count(n) === 0)) return false;
+  return true;
+}
+function apply(){
+  const sel = state.sel && byId.get(state.sel);
+  const lit = new Set(); let filtering = !!(state.q || state.risk || state.unused);
+  if (sel && sel.layer === 'projects'){ lit.add(sel.id); builtOn(projName(sel)).forEach(n => lit.add(n.id)); }
+  else if (sel){ lit.add(sel.id); (sel.all ? [...projOf.values()] : (sel.used || []).map(p => projOf.get(p)).filter(Boolean)).forEach(p => lit.add(p.id)); }
+  if (filtering) DATA.nodes.forEach(n => { if (matches(n) && (!sel || lit.has(n.id))) lit.add(n.id); else if (!sel) lit.delete(n.id); });
+  if (filtering && sel) [...lit].forEach(id => { if (id !== sel.id && !matches(byId.get(id))) lit.delete(id); });
+  const dim = !!sel || filtering;
+  document.body.classList.toggle('dim', dim);
+  $('#band').classList.toggle('on', !!(sel && sel.layer === 'projects'));
+  document.body.classList.toggle('proj', !!(sel && sel.layer === 'projects'));
+  document.querySelectorAll('.card').forEach(el => {
+    el.classList.toggle('sel', !!sel && el.dataset.id === sel.id);
+    el.classList.toggle('lit', dim && lit.has(el.dataset.id) && !(sel && el.dataset.id === sel.id));
+  });
+  status(sel, lit, filtering);
+  panel(sel);
+  drawLines(sel);
+}
+function status(sel, lit, filtering){
+  const s = $('#status');
+  if (sel && sel.layer === 'projects'){
+    const parts = builtOn(projName(sel)); const own = parts.filter(n => !n.all);
+    s.innerHTML = `<b>${esc(projName(sel))}</b> is built on <b>${parts.length}</b> parts: <b>${own.length}</b> of its own (lit, with lines) + <b>${parts.length - own.length}</b> used by all projects (the bottom section).`;
+  } else if (sel){
+    s.innerHTML = `<b>${esc(sel.name)}</b> is used by ${sel.all ? '<b>all ' + NP + '</b> projects' : '<b>' + count(sel) + '</b> of ' + NP + ' projects'}.`;
+  } else if (filtering){
+    const hits = DATA.nodes.filter(matches);
+    s.innerHTML = hits.length ? `<b>${hits.length}</b> ${hits.length === 1 ? 'part matches' : 'parts match'}: ` + (state.risk ? '<ul style="margin:4px 0 0;padding-left:18px">' + hits.map(n => `<li><b>${esc(n.name)}</b>: ${esc(n.risk)}</li>`).join('') + '</ul>' : `${hits.slice(0, 12).map(n => esc(n.name)).join(', ')}${hits.length > 12 ? ' …' : ''}`)
+      : (state.unused ? '<b>No unused parts.</b> Every part is used by at least one project.' : 'No part matches.');
+  } else {
+    const st = DATA.nodes.filter(n => STACK.includes(n.layer));
+    const risky = DATA.nodes.filter(n => n.risk && !/^none$/i.test(n.risk)).length;
+    const unused = st.filter(n => count(n) === 0).length;
+    s.innerHTML = `<b>${NP}</b> projects · <b>${st.length}</b> parts · <b>${risky}</b> risky · <b>${unused}</b> not used. Click a project to see what it is built on.`;
+  }
+}
+function panel(sel){
+  const p = $('#panel');
+  if (!sel){ p.hidden = true; return; }
+  p.hidden = false;
+  const L = LAYERS[sel.layer] ? LAYERS[sel.layer][0] : sel.layer;
+  let h = `<button class="close" aria-label="Close">×</button><h2>${esc(sel.name)}</h2><div class="meta">${esc(L)} · ${esc(sel.type)}${sel.updated ? ' · updated ' + esc(sel.updated) : ''}</div><div>${esc(sel.summary)}</div>`;
+  if (sel.layer === 'projects'){
+    const parts = builtOn(projName(sel));
+    h += `<dl>`;
+    for (const LL of STACK){
+      const g = parts.filter(n => n.layer === LL); if (!g.length) continue;
+      const own = g.filter(n => !n.all), sh = g.length - own.length;
+      h += `<dt>${LAYERS[LL][0]}</dt><dd>${own.map(n => `<button class="lk" data-go="${esc(n.id)}">${esc(n.name)}</button>`).join(', ')}${own.length && sh ? ' + ' : ''}${sh ? '<span style="color:var(--mut)">' + (sh <= 3 ? g.filter(n => n.all).map(n => `<button class="lk" style="color:var(--mut)" data-go="${esc(n.id)}">${esc(n.name)}</button>`).join(', ') + ' (used by all)' : sh + ' used by all') + '</span>' : ''}</dd>`;
+    }
+    h += `</dl>`;
+    const shp = parts.filter(n => n.all);
+    h += `<details style="margin-top:8px;font-size:14px"><summary style="cursor:pointer;color:var(--mut)">The ${shp.length} parts used by all projects</summary>${shp.map(n => `<button class="lk" data-go="${esc(n.id)}">${esc(n.name)}</button>`).join(', ')}</details>`;
+  } else {
+    h += `<dl>`;
+    if (STACK.includes(sel.layer)) h += `<dt>Used by</dt><dd>${sel.all ? 'All ' + NP + ' projects' : (sel.used || []).length ? sel.used.map(u => projOf.get(u) ? `<button class="lk" data-go="${esc(projOf.get(u).id)}">${esc(u)}</button>` : esc(u)).join(', ') : '<i>No project</i>'}</dd>`;
+    if (sel.home) h += `<dt>Home</dt><dd>${esc(sel.home)}</dd>`;
+    if (sel.where) h += `<dt>Kept in</dt><dd>${esc(sel.where)}</dd>`;
+    h += `</dl>`;
+  }
+  if (sel.risk && !/^none$/i.test(sel.risk)) h += `<div class="riskbox"><b>Risk:</b> ${esc(sel.risk)}</div>`;
+  const see = (sel.links || []).map(id => byId.get(id)).filter(Boolean);
+  if (see.length) h += `<div style="margin-top:10px;font-size:14px"><span style="color:var(--mut)">See also:</span> ${see.map(n => `<button class="lk" data-go="${esc(n.id)}">${esc(n.name)}</button>`).join(', ')}</div>`;
+  if (sel.url) h += `<div style="margin-top:8px;font-size:14px"><a href="${esc(sel.url)}" target="_blank" rel="noopener">Open the page</a></div>`;
+  h += `<div class="meta" style="margin-top:10px">notes/${esc(sel.id)}.md</div>`;
+  p.innerHTML = h;
+}
+function drawLines(sel){
+  const svg = $('#lines'); svg.innerHTML = '';
+  if (!sel || sel.layer !== 'projects' || matchMedia('(max-width:719px)').matches) return;
+  const main = $('#main').getBoundingClientRect();
+  const from = document.querySelector(`#rows .card[data-id="${CSS.escape(sel.id)}"]`); if (!from) return;
+  const a = from.getBoundingClientRect(); const x1 = a.left + a.width / 2 - main.left, y1 = a.bottom - main.top;
+  // Route: down into the gap under the project row, left to the trunk in the label gutter, down to the gap
+  // just above the target card's line, right to the card, down into it. No line crosses a card.
+  const pr = from.closest('.row').getBoundingClientRect();
+  const firstCards = document.querySelector('#rows .row[data-layer="apps"] .cards');
+  const trunk = (firstCards ? firstCards.getBoundingClientRect().left : a.left) - main.left - 10;
+  // Leave the project card from its top edge into the gap above its own line, so the line never crosses another card.
+  const gy = a.top - main.top - 5, yt = a.top - main.top;
+  let d = `M${x1},${yt} L${x1},${gy + 3} Q${x1},${gy} ${x1 - 3},${gy} L${trunk + 6},${gy} Q${trunk},${gy} ${trunk},${gy + 6} `;
+  let maxY = gy;
+  document.querySelectorAll('#rows .row:not(.strip) .card.lit').forEach(el => {
+    if (el.closest('.row').dataset.layer === 'projects') return;
+    const b = el.getBoundingClientRect(); const x2 = b.left + b.width / 2 - main.left, y2 = b.top - main.top, hy = y2 - 4;
+    maxY = Math.max(maxY, hy);
+    d += `M${trunk},${hy - 4} Q${trunk},${hy} ${trunk + 4},${hy} L${x2 - 4},${hy} Q${x2},${hy} ${x2},${hy + 4} L${x2},${y2} `;
+  });
+  d += `M${trunk},${gy + 6} L${trunk},${maxY - 4} `;
+  if (maxY === gy) d = '';
+  if (d) svg.innerHTML = `<path d="${d}"/>`;
+}
+document.addEventListener('click', e => {
+  const more = e.target.closest('[data-more]'); if (more){ state.open.add(more.dataset.more); renderRows(); apply(); return; }
+  if (e.target.closest('[data-tog]')){ const b = $('#band'); b.classList.toggle('open'); e.target.textContent = b.classList.contains('open') ? 'Hide the parts' : 'Show the parts'; return; }
+  if (e.target.closest('[data-risk]')){ state.risk = true; $('#fRisk').setAttribute('aria-pressed', true); apply(); return; }
+  if (e.target.closest('.close')){ state.sel = null; apply(); return; }
+  const go = e.target.closest('[data-go]'); if (go){ state.sel = go.dataset.go; apply(); return; }
+  const c = e.target.closest('.card'); if (c){ state.sel = state.sel === c.dataset.id ? null : c.dataset.id; apply(); return; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ state.sel = null; apply(); } });
+$('#q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); apply(); });
+$('#fRisk').addEventListener('click', e => { state.risk = !state.risk; e.currentTarget.setAttribute('aria-pressed', state.risk); apply(); });
+$('#fUnused').addEventListener('click', e => { state.unused = !state.unused; e.currentTarget.setAttribute('aria-pressed', state.unused); apply(); });
+$('#fClear').addEventListener('click', () => { state = { sel: null, q: '', risk: false, unused: false, open: state.open }; $('#q').value = ''; $('#fRisk').setAttribute('aria-pressed', false); $('#fUnused').setAttribute('aria-pressed', false); apply(); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => drawLines(state.sel && byId.get(state.sel)), 80); });
+const built = new Date(DATA.built);
+const newest = DATA.newest ? new Date(DATA.newest) : null;
+$('#foot').textContent = `Built ${built.toLocaleString()} from ${DATA.nodes.length} notes by brain.js view.` + (newest && newest > built ? ' A note is newer than this page: rebuild it.' : '');
+renderRows(); renderAnswers(); apply();
+window.__view = { DATA, count, builtOn, state, apply };
+})();
+</script>
+</body>
+</html>

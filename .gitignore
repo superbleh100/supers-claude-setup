@@ -1,0 +1,14 @@
+# Personal files: never commit these
+kit.config.json
+dist/
+second-brain/notes/*
+!second-brain/notes/example-note.md
+!second-brain/notes/about-me.md
+second-brain/index.md
+second-brain/log.md
+second-brain/view.html
+second-brain/graph.html
+sync/base-manifest.json
+*.bak*
+node_modules/
+privacy-words.txt

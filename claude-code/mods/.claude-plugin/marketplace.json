@@ -1,0 +1,28 @@
+{
+  "name": "kit-mods",
+  "owner": {
+    "name": "supers-claude-setup"
+  },
+  "metadata": {
+    "description": "Claude Code mods that ship with supers-claude-setup."
+  },
+  "plugins": [
+    {
+      "name": "trust-guard",
+      "source": "./trust-guard",
+      "description": "Asks Proceed or Cancel before send, post, pay, calendar, schedule, connector delete or push actions.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "blast-radius",
+      "source": "./blast-radius",
+      "description": "Anthropic's Blast Radius mod: holds risky shell commands and shows what they would delete.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "replay-theater",
+      "source": "./replay-theater",
+      "description": "Step through the file edits Claude made in the last turn, one diff at a time (Anthropic example, Apache 2.0)."
+    }
+  ]
+}

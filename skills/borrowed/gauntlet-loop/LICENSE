@@ -1,0 +1,8 @@
+This skill is adapted from github.com/robonuggets/gauntlet-loop (Jay E at RoboNuggets),
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+The gauntlet loop technique is Matt Shumer's (github.com/mshumer).
+Changes made for supers-claude-setup: a safety stop with a round limit; /goal in place of /loop;
+a must-pass fact and function check and a fix-only-the-gap rule (adapted from the santa-method
+skill in github.com/affaan-m/ECC, MIT). The changed version is shared under the same CC BY 4.0 terms.
