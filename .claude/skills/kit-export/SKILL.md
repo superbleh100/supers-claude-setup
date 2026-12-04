@@ -16,7 +16,7 @@ If a line still shows a double-brace name, read `EXPORT_LIST` and `EXPORT_REPO` 
 
 1. **Nothing personal goes out.** A file goes into the repository only when the privacy scan passes. Never edit `privacy-words.txt` or the export list to make a scan pass; fix the text instead.
 2. **New parts wait for the user.** A part with status NEW is never added until the user says include or exclude. Ask once per run, with all NEW parts in one list.
-3. **Delivery follows the export list.** The `delivery` value in the export list says how a change reaches GitHub: `pull-request` (open one, the user merges), `report` (stop after the report), or `push`. A push to the public repository needs that value or the user's yes in this chat.
+3. **Delivery follows the export list.** The `delivery` value in the export list says how a change reaches GitHub: `ask-push` (get everything ready, ask the user "Push this?" with the list of changes, push to the main branch on their yes), `pull-request` (open one, the user merges), or `report` (stop after the report). Never push without that value's rule being met.
 4. **Report mode is safe to run any time.** It reads and changes nothing.
 
 ## Steps
@@ -30,7 +30,7 @@ Kit export progress:
 - [ ] 3 Decisions made
 - [ ] 4 Changes applied, held items resolved
 - [ ] 5 Repository checks PASS
-- [ ] 6 Delivered (pull request, report or push)
+- [ ] 6 Delivered (asked to push, pull request, or report)
 ```
 
 **1. Collect the live sources.** The export list names them. Two of them only Claude can write:
@@ -66,4 +66,4 @@ After you deal with a part by hand, run `--mark-seen <part>` so the next run doe
 
 If a check fails, fix the cause and go back to step 5.1.
 
-**6. Deliver.** Commit on a new branch with a message that lists the changed parts. Then follow `delivery` from the export list. End with one short report: parts changed, parts held and why, checks, and the link to the pull request or report.
+**6. Deliver.** Commit with a message that lists the changed parts. Then follow `delivery` from the export list. For `ask-push`, send one short message: the changed parts, anything held and why, the check results, and the question "Push this?". Push only after the user's yes in words; if they say no, keep the commit and stop. For `pull-request`, push a new branch and open the pull request. End with one short report and the link.

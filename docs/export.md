@@ -10,9 +10,9 @@ This page is for someone who shares their own setup as a repository, the way thi
 2. **Snapshots.** At each export, the tool keeps a private copy of each live part. The next run compares the live part with that snapshot. So it sees only what you changed, even though the public copy was cleaned.
 3. **Merge.** For a changed file, the tool applies your change (snapshot to live) onto the public copy, the same way git merges two branches. Your earlier clean-up in the public copy stays.
 4. **Clean and check.** Each merged file gets your replacements (for example your memory doc link becomes `{{MEMORY_DOC_URL}}`), then the privacy scan. A file with a personal detail, or a merge clash, is **held**: it does not go into the repository, and a draft waits for Claude to finish by hand.
-5. **Deliver.** A pull request you merge, a report only, or a push. You choose this once, in the export list.
+5. **Deliver.** You choose this once, in the export list (`delivery`): `ask-push` (Claude gets everything ready, asks "Push this?", and pushes on your yes), `pull-request` (a pull request you merge), or `report` (a report only).
 
-Example: you add the line "Answer in British English." to your preferences. The next run shows `CHANGED rules`, merges the line into `setup/rules.md`, the privacy scan passes, and a pull request with that one line waits for you.
+Example: you add the line "Answer in British English." to your preferences. The next run shows `CHANGED rules`, merges the line into `setup/rules.md`, the privacy scan passes, and a message asks you "Push this?" with that one line listed.
 
 ## What starts it
 
@@ -32,7 +32,7 @@ Example: you add the line "Answer in British English." to your preferences. The 
 
 ```json
 {
- "delivery": "pull-request",
+ "delivery": "ask-push",
  "state": "export-state",
  "privacyWords": "privacy-words.txt",
  "skillRoots": ["~/.claude/skills/synced/*"],

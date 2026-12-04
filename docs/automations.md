@@ -44,7 +44,7 @@ These run only after you approve them, because a scheduled task is on the ask-fi
 |---|---|---|---|
 | Weekly standards check | Once a week | Checks each inventory row, reads Claude release notes, runs the drift check | Write a report and ask about fixes |
 | Monthly skill scout | Once a month | Lists up to 5 new skills, plugins or mods with licenses | Write a list |
-| Weekly export (optional) | Once a week | `kit-export` full run for your public copy | Open a pull request, or what your export list says |
+| Weekly export (optional) | Once a week | `kit-export` full run for your public copy | Ask you "Push this?" (or what your export list says) |
 
 ## 6. Account sync (done by Claude, not by the kit)
 

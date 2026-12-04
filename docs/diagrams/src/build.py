@@ -224,18 +224,18 @@ b += line([(390, 360), (390, 280)], dashed=True); b += label(390, 320, 'COMPARE'
 b += line([(480, 240), (560, 240)]); b += label(520, 224, 'MERGED')
 b += line([(640, 280), (640, 360)], 'accent'); b += label(640, 320, 'HELD')
 b += line([(720, 240), (770, 240)]); b += label(745, 224, 'PASS')
-b += line([(850, 280), (850, 360)], 'link'); b += label(850, 320, 'YOU MERGE')
+b += line([(850, 280), (850, 360)], 'link'); b += label(850, 320, 'ON YOUR YES')
 b += box(300, 56, 180, 68, 'What starts it', 'inventory row · weekly', sub2='or /kit-export')
 b += box(40, 200, 180, 80, 'Your live setup', 'skills · rules · memory', sub2='doc · tools', kind='ext')
 b += box(300, 200, 180, 80, 'export-diff.js', 'merge your change', sub2='onto the clean copy')
 b += box(300, 360, 180, 68, 'Snapshots', 'private, last export', kind='store')
 b += box(560, 200, 160, 80, 'Privacy scan', 'placeholders in,', sub2='private words out')
 b += box(560, 360, 160, 68, 'Held drafts', 'Claude fixes by hand', kind='store')
-b += box(770, 200, 160, 80, 'Pull request', 'one per run', kind='focal')
+b += box(770, 200, 160, 80, 'Push this?', 'Claude asks you', sub2='or a pull request', kind='focal')
 b += box(770, 360, 160, 68, 'Public repository', 'on GitHub', kind='ext')
 b += legend(476, [('ext', 'outside the kit'), ('store', 'private files'), ('focal', 'waits for you')])
 write('export', 'Data flow · supers-claude-setup', 'How a change in your live setup reaches the public repository',
-      'A trigger starts export-diff.js, which compares the live setup with private snapshots, merges each change onto the clean public copy, runs the privacy scan, holds anything unsafe, and opens a pull request that you merge.', W, H, b)
+      'A trigger starts export-diff.js, which compares the live setup with private snapshots, merges each change onto the clean public copy, runs the privacy scan, holds anything unsafe, and asks you before it pushes.', W, H, b)
 
 # 8. Preferences: four places
 W, H = 960, 560
