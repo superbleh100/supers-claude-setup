@@ -56,7 +56,7 @@ The best practices every project must use. Each chat checks its project against 
 | 3 | Start with a kickoff brief of current, sourced practices before any plan (project-kickoff skill) | A dated, sourced brief exists |
 | 4 | Say what "done" looks like before each big job, with one check per task | Each big job shows its checks and results |
 | 5 | Use review by risk and the layers of trust | No email, post, payment, calendar change, install or delete without my yes |
-| 6 | Make and improve skills only with skill-creator-plus, and safety-check borrowed skills | Each new or changed skill has a validator result and test prompts |
+| 6 | Make and improve skills only with skill-creator-plus, and safety-check every borrowed skill, mod and MCP server before install | Each new or changed skill has a validator result and test prompts |
 | 7 | Do research with the researching-new-fields method | Claims carry FACT / INFERENCE / GUESS labels and a reviewer result |
 | 8 | Log every new skill, rule, routine or tool in section 6 | Section 6 has a row for each |
 | 9 | Make setup changes global, not only in the project | Rules are in my preferences and ~/.claude/CLAUDE.md; skills are in my account |
@@ -64,3 +64,5 @@ The best practices every project must use. Each chat checks its project against 
 | 11 | For design and build work, name a real bar first and judge the work with a blind critic (gauntlet-loop skill) | Each design or build job names its bar and shows the critic's blind pick |
 | 12 | Follow the 8-step lifecycle: starter text (project-starter skill), one state note, ask before research, thread-review at the end of long chats | "Where are we in the lifecycle?" gets the step and the goal |
 | 13 | Build each deliverable from saved data files with one script | No number in the deliverable is typed by hand |
+| 14 | Design each system, pipeline, service or tool with the designing-systems skill | Each system design shows the data check, decision records and the critic's grades |
+| 15 | Before you install anything from an outside repo, run the evaluating-skill-repos skill | Each outside part has a report with a pinned commit, a full read of every file it installs, and a yes before the install |
