@@ -29,16 +29,16 @@ Copy this checklist and tick it off:
 
 ```text
 Progress:
-- [ ] Step 1: Scope agreed
+- [ ] Step 1: Scope agreed, plan.md saved
 - [ ] Step 2: Claims gathered from 4+ source types
 - [ ] Step 3: Claims cross-checked
 - [ ] Step 4: Separate reviewer checked the key claims
 - [ ] Step 5: Learning brief delivered
 ```
 
-**Step 1. Scope.** Restate the field in one sentence. If the goal (hobby, career, building a product) or the depth is unclear, ask up to two short questions. Then pick the mode and tell the user its size before you search. **Brief** (default): one learning brief, as in Step 5. **Deep** (the user asks for depth, or the field has several sub-fields that each need their own evidence): one document per sub-field, each run through Steps 2 to 4 on its own, then one synthesis that ties them together; a single summary file is too thin for this. Done when the field, the goal and the mode are clear.
+**Step 1. Scope.** Restate the field in one sentence. If the goal (hobby, career, building a product) or the depth is unclear, ask up to two short questions. Then pick the mode and tell the user its size before you search: sources, agents and cost. A run with parallel agents uses about 15 times the tokens of a normal chat (Anthropic, 2025), so for a narrow question offer a one-agent run. **Brief** (default): one learning brief, as in Step 5. **Deep** (the user asks for depth, or the field has several sub-fields that each need their own evidence): one document per sub-field, each run through Steps 2 to 4 on its own, then one synthesis that ties them together; a single summary file is too thin for this. Then save plan.md in the project folder: the field, goal, mode, one line per agent with its area, and the size. A later step or session that has lost the chat reads the plan instead of guessing. Done when the field, the goal and the mode are clear and plan.md is saved.
 
-**Step 2. Gather.** Research the field across the source types in the table. When a tool for parallel research agents is available, give each source type to its own agent. Write each finding as a claim row: claim, source type, link, date. Done when there are 15 to 40 claims from at least four types.
+**Step 2. Gather.** Research the field across the source types in the table. When a tool for parallel research agents is available, give each source type to its own agent and start them all at once on Sonnet (model `sonnet`, where the agent tool offers a model choice). The lead and the Step 4 reviewer stay on the session model, because planning and judging need more reasoning than searching. Each brief has five lines: Objective; Output format (claim rows); Sources and tools; Do not cover (the other agents' areas, because vague briefs make agents repeat the same searches); Save to (a file in the project folder; the agent sends back only the path). Write each finding as a claim row: claim, source type, link, date. Done when there are 15 to 40 claims from at least four types.
 
 **Step 3. Cross-check.** For each key claim, look for a second independent source. Mark it agree, conflict or single-source, and label it FACT, INFERENCE or GUESS. A number you compute counts as a source only when its script is saved in the project folder, so the reviewer and a later session can run it again. Where sources conflict, keep both sides and say which has more support. Done when every key claim has a label.
 

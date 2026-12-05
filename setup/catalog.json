@@ -30,6 +30,7 @@
   "gauntlet-loop": "quality",
   "no-ai-slop": "quality",
   "skill-creator-plus": "skills",
+  "evaluating-skill-repos": "skills",
   "agentic-os": "skills",
   "loop-design-check": "skills",
   "prompt-optimizer": "skills",

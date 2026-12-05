@@ -1,12 +1,12 @@
 # supers-claude-setup
 
-A complete, ready-to-use Claude setup: rules for how Claude works with you, a memory system, an 8-step project lifecycle, 44 skills, Claude Code add-ons, routines, and tools that keep every Claude place in step. Claude installs it for you, looks at what you already have first, and changes nothing without your yes.
+A complete, ready-to-use Claude setup: rules for how Claude works with you, a memory system, an 8-step project lifecycle, 45 skills, Claude Code add-ons, routines, and tools that keep every Claude place in step. Claude installs it for you, looks at what you already have first, and changes nothing without your yes.
 
 ## At a glance
 
 | Number | What |
 |---|---|
-| 44 | Account skills: 17 made for this setup, 4 borrowed, 23 adapted from ECC (Everything Claude Code) |
+| 45 | Account skills: 18 made for this setup, 4 borrowed, 23 adapted from ECC (Everything Claude Code) |
 | 48 | Claude Code parts (26 coding skills, 16 agents, 6 commands), plus 3 mods |
 | 9 | Domains: each part has one job area |
 | 5 | Claude places, each with set-up steps and a check |
@@ -65,7 +65,7 @@ Some parts start by themselves. None of them can send, post, pay, delete, instal
 |---|---|---|
 | Always-on rules | Style, labels, layers of trust | Every chat |
 | Event checks | Project standard check, research asks first, thread review, sync reminder | A project's first message, an unanswered question, the end of a long chat |
-| Skills | All 44 account skills | Your request matches a skill's description |
+| Skills | All 45 account skills | Your request matches a skill's description |
 | Hooks (Claude Code) | Trust Guard, Blast Radius | Before a risky action |
 | Timed routines | Weekly standards check, monthly skill scout | On a schedule, only after you approve it |
 | Account sync | Skills from claude.ai to Claude Code | Each Claude Code session (by Claude itself) |
@@ -99,7 +99,7 @@ Rules come first, because every other part follows them. Skill building makes th
 | `FIRST-RUN.md`, `CLAUDE.md`, `.claude/skills/` | Instructions Claude follows to install the kit, and the `/kit-setup` and `/kit-export` commands |
 | `examples/` | A full example of each preference place, for a made-up user |
 | `setup/` | Rules source, Global Memory doc template, routine prompts, part catalog data |
-| `skills/` | 44 account skills: `core/` (17 made for this setup), `borrowed/` (4), `ecc/` (23) |
+| `skills/` | 45 account skills: `core/` (18 made for this setup), `borrowed/` (4), `ecc/` (23) |
 | `claude-code/` | Mods, coding skills, agents and commands for Claude Code on a computer |
 | `second-brain/` | `brain.js` (ask, save, check, view), the map template, two example notes |
 | `sync/` | The two-way brain sync tool |

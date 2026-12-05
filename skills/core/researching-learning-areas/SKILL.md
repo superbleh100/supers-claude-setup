@@ -32,7 +32,7 @@ Area progress:
 
 1. **Scope.** One-sentence question, 4 to 8 sub-topics, and the bar: the most cited recent review article of the area, opened. Done when the user can see all three.
 2. **Search.** Plan databases (ERIC, OpenAlex, Semantic Scholar, PubMed, PsyArXiv), search strings and criteria, then keep a search log. A database not reached is "not searched", not "no results".
-3. **Gather.** Review studies and meta-analyses first, then the main primary studies. One claim row per finding: claim, source type, link, date.
+3. **Gather.** Review studies and meta-analyses first, then the main primary studies. One claim row per finding: claim, source type, link, date. When agents gather, use the five-line brief and the model split of researching-new-fields Step 2, with each sub-topic as one agent's area.
 4. **Grade.** Each main finding gets a strength grade with its reason.
 5. **Write.** Answer first, terms with examples, a drawn diagram (Diagram Design skill), findings by theme, limits, arguments against, use for AI learning, use for the other systems, rules, review, appendix (claims, search log, sources).
 6. **Review.** Hand the reviewers the document and the claims, not your reasoning. If either fails it, fix the named faults and review again. After 3 failed rounds, stop and ask the user.

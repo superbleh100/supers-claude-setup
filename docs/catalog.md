@@ -2,7 +2,7 @@
 
 This page is built by `node scripts/build-docs.js` from `setup/catalog.json` and each SKILL.md. Do not edit it by hand.
 
-Totals: 44 account skills (17 made for this setup, 4 borrowed, 23 adapted from ECC) and 19 other parts.
+Totals: 45 account skills (18 made for this setup, 4 borrowed, 23 adapted from ECC) and 19 other parts.
 
 Account skills work in normal chats, Claude Projects, Cowork and Claude Code (they sync from your Claude account). Claude starts a skill by itself when your request matches its description, so each skill is an automated part.
 
@@ -66,6 +66,7 @@ Account skills work in normal chats, Claude Projects, Cowork and Claude Code (th
 | Part | Kind | What it does | What runs by itself |
 |---|---|---|---|
 | Monthly skill scout | routine | Finds up to 5 new skills, plugins or mods worth a look, with licenses. Works in: A Claude Project (scheduled task). File: `setup/routines.md` | Timed (monthly) after you approve it. Lists candidates only. |
+| `evaluating-skill-repos` | skill (made for this setup) | Evaluates an outside GitHub repo of Claude skills, plugins or tools for the user's setup: safety scan, part-by-part comparison, verdict, then full read and pinned install on the user's yes. | Starts when your request matches |
 | `skill-creator-plus` | skill (borrowed (license kept)) | Audits, creates and improves Agent Skills (folders with a SKILL.md) against Anthropic's skill authoring best practices, the Claude Code skills docs and the prompting guides for newer models such… | Starts when your request matches |
 | `agentic-os` | skill (adapted from ecc (mit)) | Build persistent multi-agent operating systems on Claude Code. Covers kernel architecture, specialist agents, slash commands, file-based memory, scheduled automation, and state management without… | Starts when your request matches |
 | `loop-design-check` | skill (adapted from ecc (mit)) | Design a goal-oriented agent loop or review one for failure modes: spinning, Goodhart-gaming the verifier, or running a wrong answer to completion. Covers machine-decidable goals, loop types,… | Starts when your request matches |
