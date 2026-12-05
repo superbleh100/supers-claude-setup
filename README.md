@@ -7,9 +7,9 @@ A complete, ready-to-use Claude setup: rules for how Claude works with you, a me
 | Number | What |
 |---|---|
 | 45 | Account skills: 18 made for this setup, 4 borrowed, 23 adapted from ECC (Everything Claude Code) |
-| 48 | Claude Code parts (26 coding skills, 16 agents, 6 commands), plus 3 mods |
-| 9 | Domains: each part has one job area |
-| 5 | Claude places, each with set-up steps and a check |
+| 48 | Claude Code parts (26 coding skills, 16 agents, 6 commands), plus 3 mods (small add-ons that change how Claude Code looks or acts, such as a safety check before risky commands) |
+| 9 | Domains: job areas, such as "Research and decisions". Each part belongs to one |
+| 5 | Claude places: the apps where you use Claude (normal chats, Claude Projects, Cowork, Claude Code on your computer, Claude Code in the cloud), each with set-up steps and a check |
 | 12 | Setup steps that `/kit-setup` tracks for you |
 
 ![The system: 9 domains in four layers](docs/diagrams/domains.png)
@@ -18,10 +18,12 @@ Rules sit under everything. Memory feeds the work. The lifecycle calls research,
 
 ## Start here
 
+You need: a Claude account with code execution on (for skills), and Node 18 or later on your computer if you use Claude Code.
+
 1. Get the files: `git clone` this repository (best, because updates are one `git pull`), or click **Code > Download ZIP** and unzip it. With a ZIP, an update means a new ZIP: unzip it, copy your `kit.config.json` into it, and run the update steps in FIRST-RUN.md.
 2. Open Claude and give it this folder:
    - **Claude Code** (terminal or the desktop app's `</>` Code tab): open Claude Code in the folder. It reads `CLAUDE.md` and starts the first run.
-   - **Normal chat, Claude Project or Cowork**: upload the ZIP (or paste this repository's link) and say: *"Read FIRST-RUN.md and set me up."*
+   - **Normal chat, Claude Project or Cowork** (Cowork is the Claude desktop app's mode that works on files on your computer): upload the ZIP and say: *"Read FIRST-RUN.md and set me up."* Upload the ZIP rather than paste a link, because a chat cannot always open the files behind a link.
 3. Answer Claude's questions. It shows you a tour, scans your setup (read only), proposes a plan, and asks before each change.
 
 ## See what you have, and what is missing
@@ -38,7 +40,7 @@ You can also run the check yourself: `node scripts/setup-status.js`. It changes 
 | `[?]` | Lives in your Claude account, so Claude asks you | `3. Rules in claude.ai preferences: ASK` |
 | `[-]` | Optional | `11. Second brain and sync: OPTIONAL` |
 
-You need: a Claude account with code execution on (for skills), and Node 18 or later on your computer if you use Claude Code. What Claude does on the first run is written in [FIRST-RUN.md](FIRST-RUN.md).
+What Claude does on the first run is written in [FIRST-RUN.md](FIRST-RUN.md).
 
 ## Features
 
