@@ -166,7 +166,15 @@ Detailed steps: [references/enrichment-agent.md](references/enrichment-agent.md)
 
 ## Stage 5: Outreach Draft
 
-Generate personalized outreach for each lead. The draft should match the source-derived voice profile and the target channel. Message rules and lengths: [references/outreach-drafter.md](references/outreach-drafter.md).
+Generate personalized outreach for each lead. The draft should match the source-derived voice profile and the target channel. Message rules and lengths: [references/outreach-drafter.md](references/outreach-drafter.md). Where that file differs from this section, this section wins.
+
+### Rules for every draft
+
+- **Legal footer on cold email.** Each cold or follow-up email ends with the sender's postal address and a plain opt-out line ("Reply 'stop' and I won't email again"). US law (CAN-SPAM) requires both. EU, UK and Canadian recipients need prior consent or a lawful basis: flag those leads instead of drafting.
+- **Stop rule.** A sequence stops at the first reply or opt-out. Say so in the plan.
+- **Sentence case.** Normal capitals, not all-lowercase; the style choice is the user's, not the template's.
+- **Only real facts.** Use only facts the user gave or a source shows. Do not stretch one comment into "I keep hearing". Assumptions go in the notes under the draft, never in the message body.
+- **Check who decides.** If the contact may not be the buyer (a manager, not the owner), the sequence asks who decides.
 
 **Drafts only.** This skill never sends, posts, connects or messages. The user sends each message, or approves each one first in a separate step.
 
@@ -236,9 +244,9 @@ For each target, produce:
 
 1. the recommended channel
 2. the reason that channel is best
-3. the message draft
-4. optional follow-up draft
-5. the source URLs behind each personal detail
+3. the message draft, with the legal footer for email
+4. optional follow-up drafts with timing, and the stop rule
+5. the source URLs behind each personal detail, and a confidence note (high, medium or low)
 
 Do not send, post, connect or message anyone. The user decides and sends.
 
