@@ -10,11 +10,13 @@ const [file, outDir, ...wanted] = process.argv.slice(2);
 if (!file || !outDir || !wanted.length) { console.log('Usage: node scripts/doc-sections.js READ_FILE OUT_DIR "6. System inventory" ...'); process.exit(2); }
 let raw = fs.readFileSync(file, 'utf8');
 try { const arr = JSON.parse(raw); if (Array.isArray(arr)) raw = arr.map(x => x.text || '').join(''); } catch { /* not a JSON array */ }
-const i = raw.indexOf('{"verdict');
+// The read may start with a notice line, and its JSON may begin with any key ("verdict", "notesForClaude"...).
+let i = -1;
+for (let k = raw.indexOf('{"'); k >= 0; k = raw.indexOf('{"', k + 1)) { if (/"xml"\s*:/.test(raw.slice(k))) { i = k; break; } }
 let xml = raw;
 if (i >= 0) { const s = raw.slice(i); let depth = 0, end = 0, q = false;
   for (let k = 0; k < s.length; k++) { const ch = s[k]; if (q) { if (ch === '\\') k++; else if (ch === '"') q = false; } else if (ch === '"') q = true; else if (ch === '{') depth++; else if (ch === '}') { depth--; if (!depth) { end = k + 1; break; } } }
-  xml = JSON.parse(s.slice(0, end)).data.xml; }
+  const j = JSON.parse(s.slice(0, end)); xml = (j.data && j.data.xml) || j.xml; }
 const unesc = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
 let x = xml.replace(/<paragraph[^>]*heading='(\d)'[^>]*>/g, (m, n) => '\n' + '#'.repeat(+n) + ' ')
   .replace(/<\/(paragraph|row|item)>/g, '\n').replace(/<\/cell>/g, ' | ')

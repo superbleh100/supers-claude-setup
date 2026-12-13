@@ -54,7 +54,7 @@ Skills come from the account sync folder; other parts are folders and files the 
 
 **4. Apply.** Run the same command with `--apply`. Then, for each HELD item, open the draft in the held folder and finish it by hand:
 - a merge clash: keep both meanings, in the repository's wording;
-- a personal detail: replace it with a placeholder (see `kit.config.example.json`) or a neutral example;
+- a personal detail: replace it with a placeholder (see `kit.config.example.json`) or a neutral example. If it is a private link that will come back (a page URL, a name in a fixed phrase), add a `replace` pair to the export list instead (the link → its placeholder name in double braces, adding the key to `kit.config.example.json` if missing) and run `--apply` again, so later runs need no hand fix;
 - a report-only part (inventory, Project standard): bring the change into `setup/memory-doc-template.md` or `setup/rules.md` if it is a general practice.
 
 After you deal with a part by hand, run `--mark-seen <part>` so the next run does not show it again. Done when the held list is empty or each item left is explained.
