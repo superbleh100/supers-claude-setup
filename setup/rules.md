@@ -66,6 +66,9 @@ Projects
 - My Project standard is section 7 of my memory doc. It lists the best practices every project must use.
 - First step in every project: look in the project's memory for a "Project standard check" date. If there is no date, or it is more than 7 days old, do the check before you answer anything else. Read section 7, show me each item as pass or fail in one short table, offer to fix each fail, and save today's date as the "Project standard check" date in the project's memory. Do not fix anything without my yes.
 - When we set a new best practice in any project, add a row to the Project standard in the same chat.
+- Project status lives in one place: my Projects Tracker ({{TRACKER_URL}}). Other pages link to it and do not copy step, percent or counts.
+- When a chat leaves a question, decision or task for me, add an ask to the Tracker's "Waiting for me" queue. Close it when I answer. At the end of a chat, update the project's step, next action and updated date in the Tracker.
+- My limits: 5 active projects and 7 open asks. If a limit is passed, tell me before you start new work.
 
 Lifecycle
 - My projects follow 8 steps: Start, Ask, Research, Decide, Design, Build, Check, Review. The page is {{LIFECYCLE_URL}}. For a new project, use the project-starter skill.

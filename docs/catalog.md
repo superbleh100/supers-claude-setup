@@ -2,7 +2,7 @@
 
 This page is built by `node scripts/build-docs.js` from `setup/catalog.json` and each SKILL.md. Do not edit it by hand.
 
-Totals: 45 account skills (18 made for this setup, 4 borrowed, 23 adapted from ECC) and 20 other parts.
+Totals: 46 account skills (19 made for this setup, 4 borrowed, 23 adapted from ECC) and 20 other parts.
 
 Account skills work in normal chats, Claude Projects, Cowork and Claude Code (they sync from your Claude account). Claude starts a skill by itself when your request matches its description, so each skill is an automated part.
 
@@ -76,6 +76,7 @@ Account skills work in normal chats, Claude Projects, Cowork and Claude Code (th
 
 | Part | Kind | What it does | What runs by itself |
 |---|---|---|---|
+| `making-explainer-videos` | skill (made for this setup) | Makes a short animated explainer video (Manim) from one topic phrase: checked script, silent subtitled draft, and a video pack that the user's PC voices with their cloned voice. | Starts when your request matches |
 | `article-writing` | skill (adapted from ecc (mit)) | Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples or brand guidance. | Starts when your request matches |
 | `brand-discovery` | skill (adapted from ecc (mit)) | Run a structured, resumable multi-session brand identity interview across 8 modules (purpose, positioning, audience, personality, voice, narrative, founder tension) using laddering, 5 Whys, and… | Starts when your request matches |
 | `brand-voice` | skill (adapted from ecc (mit)) | Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. | Starts when your request matches |

@@ -1,12 +1,12 @@
 # supers-claude-setup
 
-A complete, ready-to-use Claude setup: rules for how Claude works with you, a memory system, an 8-step project lifecycle, 45 skills, Claude Code add-ons, routines, and tools that keep every Claude place in step. Claude installs it for you, looks at what you already have first, and changes nothing without your yes.
+A complete, ready-to-use Claude setup: rules for how Claude works with you, a memory system, an 8-step project lifecycle, 46 skills, Claude Code add-ons, routines, and tools that keep every Claude place in step. Claude installs it for you, looks at what you already have first, and changes nothing without your yes.
 
 ## At a glance
 
 | Number | What |
 |---|---|
-| 45 | Account skills: 18 made for this setup, 4 borrowed, 23 adapted from ECC (Everything Claude Code) |
+| 46 | Account skills: 19 made for this setup, 4 borrowed, 23 adapted from ECC (Everything Claude Code) |
 | 48 | Claude Code parts (26 coding skills, 16 agents, 6 commands), plus 3 mods (small add-ons that change how Claude Code looks or acts, such as a safety check before risky commands) |
 | 9 | Domains: job areas, such as "Research and decisions". Each part belongs to one |
 | 5 | Claude places: the apps where you use Claude (normal chats, Claude Projects, Cowork, Claude Code on your computer, Claude Code in the cloud), each with set-up steps and a check |
@@ -101,7 +101,7 @@ Rules come first, because every other part follows them. Skill building makes th
 | `FIRST-RUN.md`, `CLAUDE.md`, `.claude/skills/` | Instructions Claude follows to install the kit, and the `/kit-setup` and `/kit-export` commands |
 | `examples/` | A full example of each preference place, for a made-up user |
 | `setup/` | Rules source, Global Memory doc template, routine prompts, part catalog data |
-| `skills/` | 45 account skills: `core/` (18 made for this setup), `borrowed/` (4), `ecc/` (23) |
+| `skills/` | 46 account skills: `core/` (19 made for this setup), `borrowed/` (4), `ecc/` (23) |
 | `claude-code/` | Mods, coding skills, agents and commands for Claude Code on a computer |
 | `second-brain/` | `brain.js` (ask, save, check, view), the map template, two example notes |
 | `home-page/` | My Claude Home: a page template that links every part and shows each project's progress, plus its number check |
