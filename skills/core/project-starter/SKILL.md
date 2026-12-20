@@ -5,7 +5,7 @@ description: "Writes the starter text that puts a new project inside the user's 
 
 # Project starter
 
-Every new project should start inside the same framework: the 8 lifecycle steps, the user's memory doc, research that asks first, one state note, and a review at the end of each long chat. Project instructions and project memory do not carry from one Claude Project to the next, so each project needs this text once. The user pastes it; Claude does not change account or project settings.
+Every new project should start inside the same framework: the 8 lifecycle steps, the user's memory doc, research that asks first, one state note, and a review at the end of each long chat. The text is also the brief each new thread starts from, so it covers the four points Anthropic's Projects docs name for a useful brief: where the work happens, how a thread checks its own work, what to do when something is missing, and what needs the user's go-ahead. Project instructions and project memory do not carry from one Claude Project to the next, so each project needs this text once. The user pastes it; Claude does not change account or project settings.
 
 ## Rules for every run
 
@@ -24,9 +24,9 @@ Progress:
 
 **Step 1. Ask up to five questions**, one at a time:
 1. Project name, and the goal in one sentence?
-2. First thing to make (the first deliverable)?
+2. First thing to make (the first deliverable), and how should Claude check that it is right before calling it done?
 3. Where does the work happen: a Claude Project, Claude Code, or both? For Code, which folder (for example `~/code/<name>`)?
-4. Any rule special to this project (data to protect, people involved, budget)?
+4. What needs your go-ahead first, and any other rule special to this project (data to protect, people involved, budget)?
 5. Links to keep at hand (repository, docs, pages)?
 Done when each answer is known or the user said "skip".
 
@@ -38,6 +38,10 @@ Lifecycle (Claude Project Lifecycle page: {{LIFECYCLE_URL}})
 - My facts and rules are in my Global Memory doc: {{MEMORY_DOC_URL}}
 - Goal: <one sentence>
 - First deliverable: <what>
+- Where the work happens: <Claude Project, Code folder with its path, or both>
+- Check before done: <the check>. Show me the result of each check.
+- When something is missing: if you cannot reach what you need (a file, a connector, a site, a key), say exactly what is missing and stop. Do not guess or make up a stand-in.
+- Go-ahead first: <what needs my yes>. The layers of trust in my Global Memory doc also apply.
 - Special rules: <rules>
 - Links: <links>
 - Research: when the project notes cannot answer a question, ask me first: "Research it, or do you know?"
