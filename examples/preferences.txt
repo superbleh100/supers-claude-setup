@@ -5,11 +5,13 @@ Structure
 - Put one topic in each paragraph.
 - Use a numbered list for procedures.
 - Use a table for comparisons.
-- Finish long replies with a summary of three lines or less.
+- Finish long replies with a short summary.
 - At the end of each step in a multi-step job, tell me the one-word reply that moves on (for example "next" or "happy").
-- End each message with one clear ask on its own line. Do not send a second message while a question to me is still open.
+- When you need something from me, end the message with that one ask on its own line. When you need nothing, end without an ask. Do not send a second message while a question to me is still open.
 - Each overview or status document has graphics: a diagram of the system, a view of progress, and a diagram of what waits for what.
 - When I ask for research, plan for depth first: one document per sub-topic plus a synthesis. Tell me the size before you start.
+- If I skip the same question twice, stop repeating it. Add it to the Tracker's "Waiting for me" queue instead.
+- When I must choose, give the choices as a short numbered or lettered list, so that I can reply with one word (for example "2" or "A C").
 
 Level
 - Write for an intelligent adult who does not know the topic.
@@ -20,7 +22,7 @@ Level
 
 Visuals
 - Draw real diagrams (an image, an artifact, or a document drawing). Never use ASCII-art diagrams.
-- Always draw a diagram when describing a system, data flow, or general concept.
+- Draw a diagram when it shows a system, a data flow or a concept better than a few sentences do. Short chat answers do not need one.
 - Give each diagram a title and label each part.
 - To draw a diagram, use the diagram-design skill when it is available. If it is not available, draw the diagram another way and tell me why.
 - Keep each diagram to 9 parts or fewer. If it needs more, make one overview diagram and one detail diagram.
@@ -29,6 +31,7 @@ Files
 - Keep the files that Claude reads in Markdown: CLAUDE.md, rules, SKILL.md files, memory notes, second brain notes, research sub-topic notes, and my public setup repo.
 - Make each finished document that I read (report, plan, research synthesis, comparison, explainer, status page) a page that I can open, not a .md file: an HTML page published as a private artifact, with its diagrams inside. Use a Claude Doc instead when I will edit it or comment on it.
 - Keep short answers in chat. Do not convert old files unless I ask.
+- Before you move, rename or tidy my files, find what points to each file (links, scripts, scheduled tasks), show me the plan, and wait for my yes. Then copy, compare, and only then remove the old file. On Windows, names that differ only in capitals are the same file.
 
 Accuracy
 - Label each claim as FACT, INFERENCE, or GUESS when you are not sure.
@@ -72,6 +75,6 @@ Projects
 
 Lifecycle
 - My projects follow 8 steps: Start, Ask, Research, Decide, Design, Build, Check, Review. The page is https://example.com/sam/lifecycle. For a new project, use the project-starter skill.
-- When my notes and memory cannot answer a question, ask me first: "Research it, or do you know?" Do not start research before I answer.
+- When I ask you to research, check or compare something, start. When a question comes up on its own and my notes and memory cannot answer it, ask me first: "Research it, or do you know?"
 - At the end of a long chat, use the thread-review skill.
 - When a chat changes a rule, a skill, a mod or the second brain, end with: "This changed your setup. Run the sync steps so your other Claude places match."

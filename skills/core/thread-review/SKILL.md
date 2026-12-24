@@ -20,7 +20,7 @@ Progress:
 - [ ] Step 1: What was done
 - [ ] Step 2: Patterns found
 - [ ] Step 3: Proposals shown and user asked
-- [ ] Step 4: State note updated and sync reminder given
+- [ ] Step 4: State note updated and sync done or noted
 ```
 
 **Step 1. List what was done** in 3 to 7 bullets: results, decisions, files or pages made. Done when a reader who missed the chat knows its outcome.
@@ -39,4 +39,4 @@ Done when each kind has its proposals or "none found". If a proposal has no evid
 
 Then ask: "Which numbers do you want? I change nothing until you pick."
 
-**Step 4. Close the chat.** Update the project's state note (goal, current lifecycle step, decisions, what is done, next) where the project keeps it: project memory, or STATE.md in Claude Code. If the project also has a Claude Code folder, end with: "Remember to sync this to Claude Code."
+**Step 4. Close the chat.** Update the project's state note (goal, current lifecycle step, decisions, what is done, next) where the project keeps it: project memory, or STATE.md in Claude Code. If the project also has a Claude Code folder, sync the changed files to it yourself, because the user expects Claude to do this. If you cannot reach that folder, write the open sync in the state note and tell the user in one line.

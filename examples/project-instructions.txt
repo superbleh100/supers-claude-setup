@@ -5,6 +5,6 @@ Lifecycle (Claude Project Lifecycle page: https://example.com/sam/lifecycle)
 - First deliverable: a one-page plan for one class for one week.
 - Special rules: never use the names of real students. Use "Student A", "Student B".
 - Links: curriculum list (https://example.com/sam/curriculum)
-- Research: when the project notes cannot answer a question, ask me first: "Research it, or do you know?"
+- Research: when I ask you to research, check or compare something, start. When a question comes up on its own and the project notes cannot answer it, ask me first: "Research it, or do you know?"
 - Project state: keep one short state note (goal, step, decisions, what is done, next) in project memory. Update it at the end of each chat.
-- End of each long chat: run the thread-review skill: list patterns, ask if I want a new skill or a skill change, and remind me to sync to Claude Code.
+- End of each long chat: run the thread-review skill: list patterns, ask if I want a new skill or a skill change, and sync the changed files to Claude Code yourself, or, if you cannot reach my PC, write the open sync in the state note.
